@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<!--
+  Guide (EN) for the "Meta Ads with brakes" kit. Versions: ../ (PT) and ../es/. Numbers: #prova section (tests and the repository's made-up example, 12/02/2026).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Ads with brakes: Claude runs your ads, you write the number first</title>
+<meta name="description" content="Free INEMA kit. Connect Claude to your Meta ads with brakes: a cut-off number before you spend, everything starts paused, a judge with fixed rules, and a check against your cash register.">
+<meta property="og:title" content="Meta Ads with brakes">
+<meta property="og:description" content="Claude runs your ads. You write the number first. Nothing spends without your yes. Free kit at inema.club, right on the web.">
+<meta property="og:image" content="https://inematds.github.io/meta-ads-com-freio/guia/assets/banner-en.jpg">
+<link rel="canonical" href="https://inematds.github.io/meta-ads-com-freio/guia/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/meta-ads-com-freio/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/meta-ads-com-freio/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/meta-ads-com-freio/guia/es/">
+<link rel="alternate" hreflang="x-default" href="https://inematds.github.io/meta-ads-com-freio/guia/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections">
+    <a href="#jeitos">4 pieces</a><a href="#importantes">Key questions</a><a href="#comecar">In practice</a><a href="#video">Video</a><a href="#prova">Tested</a>
+  </nav>
+  <span class="lang" aria-label="Language">
+    <a href="../">PT</a>
+    <a class="on" href="./" aria-current="true">EN</a>
+    <a href="../es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOP ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Meta Ads</span> <span class="esp">with brakes</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Ads without rules burn cash.</span> <span class="l">AI burns it even faster.</span> <span class="l"><em>Put the brake on first.</em></span></span>
+    </h1>
+    <p class="lead">You pay for Facebook and Instagram ads every month and can't really tell which ones sell. Now AI can work inside the account too. You work out how much a customer can cost you and connect Claude to your ads with brakes: it reads, suggests, and creates everything paused. A judge with fixed rules says what to pause, watch or scale, and your cash register checks what really sold.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-en.jpg" alt="Ads with brakes: Claude runs your Meta ads by a number you write first" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copy the prompt and start
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#jeitos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>See the 4 pieces</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free, open kit. No coding needed: you paste a prompt.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You need Claude and an ad account. Connecting Claude to the account fits the free plan; the kit's program needs a paid plan.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The math doesn't come from the AI's head: a program does it, checked by 29 tests.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="A car brake next to a screen showing a sneaker ad" width="1200" height="800"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== IN ONE SENTENCE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">In one sentence</p>
+  <p class="frase"><strong>You want AI to run your business's ads without burning your money.</strong> This free kit connects Claude to Meta's Ads Manager (Facebook and Instagram) with four pieces:</p>
+  <ul class="tres-j">
+    <li><b>the cut-off number</b>: how much a customer can cost you, worked out before you spend;</li>
+    <li><b>the brakes</b>: the AI reads and suggests, everything starts paused, only you turn it on;</li>
+    <li><b>the judge</b>: fixed rules that say what to pause, watch, keep or scale;</li>
+    <li><b>the cash check</b>: compares what Meta says it sold with the money that actually came in.</li>
+  </ul>
+  <p class="mut">It works for a store, clinic, course or service that advertises (or wants to advertise) on Meta.</p>
+</div></div></section>
+
+<!-- ========== WHO IT IS FOR ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Who it's for</p>
+  <h2>It's for you if…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="../assets/quem-loja.jpg" alt="Owner of an online cosmetics store packs an order with her laptop open beside her" loading="lazy" width="760" height="506">
+      <h3>You have an online store</h3>
+      <p>You pay for ads every month and don't really know which ones sell. You want to stop the losers early and give more budget only to what sells cheaply.</p>
+      <p class="usa">Uses: <b>the number, the judge and the cash check</b></p></article>
+    <article class="pub"><img src="../assets/quem-servico.jpg" alt="Owner of a neighborhood clinic checks the patient schedule on a tablet" loading="lazy" width="760" height="506">
+      <h3>You sell by appointment or contact</h3>
+      <p>Clinic, office, repair shop, school. Leads come in cheap and don't become customers. The funnel shows whether the problem is the ad, the page or how you follow up.</p>
+      <p class="usa">Uses: <b>the funnel and the cash check</b></p></article>
+    <article class="pub"><img src="../assets/quem-curso.jpg" alt="Young person who sells an online course checks numbers on a phone in a home office" loading="lazy" width="760" height="506">
+      <h3>You sell a course or service online</h3>
+      <p>You want the AI to look at the account every morning without fearing it will spend on its own. The report arrives ready, and changes wait for your yes.</p>
+      <p class="usa">Uses: <b>the brakes and the daily report</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="The six parts of the kit: your cut-off number, brakes before going live, a judge with fixed rules, Meta vs. cash, daily report and 30-day plan" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">How it works</p>
+  <h2>How it works, in 5 steps</h2>
+  <p class="sub">In the first two weeks nothing spends. You only turn on what you've reviewed.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Write your number before you spend</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Answer what the sale is worth, what it costs to serve the customer, and how much of the profit you're willing to invest to get one.</p></div>
+      <div class="quem"><span class="tag vigia">The kit</span><p>Does the math: the ceiling per customer, the cost you decided to pay, and the rules for pausing and for winners, in real money.</p></div>
+      <p class="porque"><span>Why</span>Without a number, the AI gives opinions. With a number, it gives decisions.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Connect Claude to Meta, with brakes</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Add Meta's official connector (the bridge that lets Claude into your ad account with your own login, no copied password), allow only the account you'll use, and set everything to "ask first".</p></div>
+      <div class="quem"><span class="tag ia">The AI</span><p>Reads the account and shows what it can do. Everything it creates starts paused; it can't even delete a campaign.</p></div>
+      <p class="porque"><span>Why</span>An agent with access to your money can spend it fast. The brake comes before the first request.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Diagnosis and structure, without spending</h3></header>
+      <div class="quem"><span class="tag ia">The AI</span><p>Shows where people drop off on the way to buying and builds the test, scale and "people who already know you" campaigns, all paused.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Review them in Ads Manager and turn on one campaign at a time. The 72 hands-off hours, the time Meta takes to learn who to show the ad to, start there.</p></div>
+      <p class="porque"><span>Why</span>Turning on is the only step that spends. That's why it's yours alone.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>The judge checks the account every morning</h3></header>
+      <div class="quem"><span class="tag vigia">The kit</span><p>Applies your rules to each ad and writes the report, always the same way, starting with what needs action.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Read it in two minutes and approve or reject each proposal. Every change goes into a log with the reason.</p></div>
+      <p class="porque"><span>Why</span>When you're tired or rushed, you act on impulse. A written rule doesn't get tired.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>Every week, the cash register checks</h3></header>
+      <div class="quem"><span class="tag vigia">The kit</span><p>Matches what Meta says it sold against the sales in your spreadsheet, campaign by campaign.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Decide with the real cost per customer, not just Meta's number.</p></div>
+      <p class="porque"><span>Why</span>Meta counts differently from what you get paid. Your cash register doesn't change its rules.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== THE 4 PIECES ========== -->
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">The 4 pieces</p>
+  <h2>Four pieces. Together, they are the brake.</h2>
+  <p class="sub">Each piece closes off a common way to lose money on ads: spending with no limit, letting the AI act on its own, deciding on impulse, and trusting a single number.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Cut-off number</span><button type="button" data-btn>Stop</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Cut-off number diagram: customer value minus the cost to serve gives the ceiling; you choose the part you pay; the rules for pausing and for winners come out of it">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">minus the cost to serve</text>
+<text class="lb" x="46" y="210">you decide how much you pay</text>
+<text class="lb" x="46" y="322">it becomes a written rule</text>
+<g class="nd" data-dwell="1000" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · What a customer is worth</text><text class="s" x="16" y="43">e.g. the student buys 2 courses of 300 = 600</text></g>
+<g class="nd" data-dwell="1200" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · The ceiling</text><text class="s" x="16" y="43">600 − 240 in costs = 360</text></g>
+<g class="nd" data-dwell="1200" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · The target: half the ceiling</text><text class="s" x="16" y="43">180 per student</text></g>
+<g class="nd" data-dwell="1600" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · The rules come from it</text><text class="s" x="16" y="43">spent 360 with no sale? pause</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Piece 1</p>
+      <h3>The cut-off number</h3>
+      <p class="bom">So you know, before you spend, when an ad is losing money.</p>
+      <p>The ceiling is what a customer leaves with you minus what it costs to serve them. Paying the full ceiling means working for Meta for free, so you choose a part of it: your target. The rules come from the target: spent twice the target with no sale, pause.</p>
+      <p class="analogia"><b>Like in everyday life:</b> before going to the market you decide how much you can pay for a pound of tomatoes. At the stand there's no debate: if it's over the price, you don't buy.</p>
+      <ul class="chips"><li>ceiling = customer value − cost to serve</li><li>target = the part you decide to pay</li><li>minimum budget = target × sales per day</li></ul>
+      <p class="origem">In the kit: the calculator and the prompt <a href="https://github.com/inematds/meta-ads-com-freio/blob/main/pedidos/00-numero.md" target="_blank" rel="noopener">00-numero</a>.</p>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Brakes</span><button type="button" data-btn>Stop</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Brakes diagram: you ask, the AI shows what it will change and waits, what it creates starts paused, and only you turn it on">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">before acting, it shows you</text>
+<text class="lb" x="46" y="210">you approve once</text>
+<text class="falha" x="46" y="228">a Meta rule blocks +20%</text>
+<text class="lb" x="46" y="322">turning on is up to you</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · You ask</text><text class="s" x="16" y="43">"build the test campaign"</text></g>
+<g class="nd wait" data-dwell="2400" data-checks="shows what it will create|waits for your yes|allowed once ✓" data-pref="the AI:" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · The AI stops and asks</text><text class="s" x="16" y="43">tool, account, what changes</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · It starts paused</text><text class="s" x="16" y="43">creating spends nothing</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · You check and turn it on</text><text class="s" x="16" y="43">and write it in the log</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Piece 2</p>
+      <h3>The brakes</h3>
+      <p class="bom">So the AI helps without ever spending on its own.</p>
+      <p>Brakes in four places: in Claude (every action asks permission, in manual mode), in Meta (everything starts paused and, if your account has it, a server rule blocks raising budget by more than 20%), in the budget (a daily and an account ceiling), and in how you work (pause, never delete; 72 hours hands off; a change log).</p>
+      <p class="analogia"><b>Like in everyday life:</b> the new employee can set up the shop window, but you keep the key to the register, and the bank puts a limit on their card.</p>
+      <ul class="chips"><li>everything starts paused</li><li>the AI doesn't delete campaigns</li><li>72 h hands off</li><li>spending ceiling</li></ul>
+      <p class="origem">In the kit: <a href="https://github.com/inematds/meta-ads-com-freio/blob/main/pedidos/02-freios.md" target="_blank" rel="noopener">02-freios</a> and the checklist before going live.</p>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Judge</span><button type="button" data-btn>Stop</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Judge diagram: the ads report comes in, each ad goes through the rules and comes out with a verdict and the reason, and you approve">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">ad by ad</text>
+<text class="lb" x="46" y="210">each one with the reason</text>
+<text class="lb" x="46" y="322">nothing changes on its own</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · The report comes in</text><text class="s" x="16" y="43">spend, sales, clicks, times seen</text></g>
+<g class="nd wait" data-dwell="3200" data-checks="PAUSE|WATCH|CANDIDATE|WINNER" data-pref="verdict:" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · The rules judge</text><text class="s" x="16" y="43">72 h · 2× no sale · 2.5× too costly</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · The daily report</text><text class="s" x="16" y="43">what needs action comes first</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · You approve</text><text class="s" x="16" y="43">and the log keeps the why</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Piece 3</p>
+      <h3>The judge</h3>
+      <p class="bom">So you decide by the rule, not by the scare of one bad day.</p>
+      <p>In the first 72 hours nothing changes: Meta is still learning who to show the ad to. After that: spent twice the target with no sale, pause. Sells, but too expensively with enough data, pause. Expensive with little data, watch. A winner only with 5 sales, cost within the target and more than 1% clicks; before that it's a candidate and gets no extra budget.</p>
+      <p class="analogia"><b>Like in everyday life:</b> a soccer referee doesn't blow the whistle because the crowd yells; he follows the rule book, written before the game.</p>
+      <ul class="chips"><li>72 sacred hours</li><li>scaling: +20% every 3 days</li><li>weekends: just take notes</li></ul>
+      <p class="origem">In the kit: the judge, the daily report and the prompt <a href="https://github.com/inematds/meta-ads-com-freio/blob/main/pedidos/08-juiz.md" target="_blank" rel="noopener">08-juiz</a>.</p>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Cash check</span><button type="button" data-btn>Stop</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Cash check diagram: what Meta says it sold and what came into your spreadsheet are matched by campaign, and out comes the real cost per customer">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">same period, same dates</text>
+<text class="lb" x="46" y="210">by the tag on the ad link</text>
+<text class="lb" x="46" y="322">decide with the real money</text>
+<g class="nd" data-dwell="1000" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Meta says: 16 sales</text><text class="s" x="16" y="43">what it can credit to itself</text></g>
+<g class="nd" data-dwell="1000" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · The register says: 18 sales</text><text class="s" x="16" y="43">the money that came in</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Campaign by campaign</text><text class="s" x="16" y="43">real cost per customer and coverage</text></g>
+<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Meta's number is a floor</text><text class="s" x="16" y="43">fewer in Meta ≠ fewer sales</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Piece 4</p>
+      <h3>The cash check</h3>
+      <p class="bom">So you know how much each customer really cost.</p>
+      <p>Meta counts what it can credit to itself, and sometimes that's less or more than what came in. Every week the program matches each campaign's spend with the sales in your spreadsheet, using the tag that goes on the ad's link (the kit's prompt 04 builds that tag). Out comes the real cost per customer and how much of your sales Meta saw.</p>
+      <p class="analogia"><b>Like in everyday life:</b> the salesperson says sales went well; you check the drawer at the end of the day before paying the bonus.</p>
+      <ul class="chips"><li>if it's not in the spreadsheet, it didn't happen</li><li>once a week</li><li>no customer names or emails</li></ul>
+      <p class="origem">In the kit: the matching and the prompt <a href="https://github.com/inematds/meta-ads-com-freio/blob/main/pedidos/07-medir.md" target="_blank" rel="noopener">07-medir</a>.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Cut-off number</th><th>Brakes</th><th>Judge</th><th>Cash check</th></tr></thead>
+    <tbody>
+      <tr><th>Prevents</th><td>spending without knowing the limit</td><td>the AI spending on its own</td><td>deciding on impulse</td><td>trusting a single number</td></tr>
+      <tr><th>When</th><td>once, and adjust after the first sales</td><td>before the first request</td><td>every business day</td><td>every week</td></tr>
+      <tr><th>Who does it</th><td>you and the program</td><td>you, in Claude and in Meta</td><td>the program proposes, you approve</td><td>the program matches, you decide</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== KEY QUESTIONS ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Key questions</p>
+  <h2>Two questions before you hand the keys to the AI</h2>
+  <div class="questao" id="sozinho">
+  <h3 class="q-tit"><span>1</span>What if Claude spends my money on its own?</h3>
+  <p class="sub">That's the right fear: an agent with access to the account can spend, and fast. The worst case isn't a mistake on one day; it's something spending for a week with nobody looking. That's why there are three layers, because none of them alone is perfect.</p>
+  <figure class="largo m"><img src="../assets/q-gasto-sozinho.jpg" alt="A hand near a big red pause button next to a laptop with paused ads" loading="lazy" width="760" height="506"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What stops it beforehand</h3>
+      <ul class="lista sim">
+        <li><div><strong>Everything starts paused.</strong><span>Turning on is a separate action, the only one that spends, and Claude asks first.</span></div></li>
+        <li><div><strong>Manual mode.</strong><span>Every tool that changes something asks for your "allow once".</span></div></li>
+        <li><div><strong>A rule inside Meta itself.</strong><span>If your account already has it, it blocks things like raising budget by more than 20%, even if you approve without reading.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>What limits the damage</h3>
+      <ul class="lista sim">
+        <li><div><strong>Spending ceiling</strong><span>a daily one per campaign and a limit on the account.</span></div></li>
+        <li><div><strong>Pause, never delete.</strong><span>Claude doesn't even have a tool to delete campaigns; what's deleted doesn't come back.</span></div></li>
+        <li><div><strong>Activity history + log.</strong><span>Meta keeps what changed and who changed it; your log keeps why.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="analogia"><b>Like in everyday life:</b> you give the new employee the list of what they can do, but you keep the key to the safe, and their card has a limit.</p>
+  </div>
+
+  <div class="questao" id="caixa">
+  <h3 class="q-tit"><span>2</span>Why do Meta and my cash register never match?</h3>
+  <p class="sub">Because they count different things. Meta counts the sales it can link to an ad, within a time window it sets. The cash register counts all the money that came in, including what came without any ad.</p>
+  <figure class="largo m"><img src="../assets/q-caixa.jpg" alt="Shop counter with a card machine, a cash notebook and a phone with charts; two stacks of coins of different heights" loading="lazy" width="760" height="506"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>When Meta shows less</h3>
+      <p>This is the most common case for stores. Fewer sales in Meta doesn't mean fewer sales: it may just be the way of counting, which changes. Deciding by Meta alone makes you pause good ads.</p>
+      <p class="medido">In the kit's example, one campaign had 16 sales in Meta and 18 in the register: Meta saw 89%.</p>
+    </div>
+    <div class="bloco">
+      <h3>When Meta shows more</h3>
+      <p>It happens with contacts (leads): Meta counts people who never reached your system, or counts them twice. Compare with the contacts that really arrived, and even better, with the sale.</p>
+      <p class="medido">In the same example, the scale campaign had 17 in Meta and 15 in the register: 113%.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Like in everyday life:</b> the waiter writes down the orders, the drawer holds the money. At the end of the day, the drawer settles the account.</p>
+  </div>
+</div></section>
+
+<!-- ========== BEFORE YOU INSTALL ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Before you install</p>
+  <h2>What you need, and what the kit doesn't promise</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>You need</h3>
+      <ul class="lista sim">
+        <li><div><strong>Claude.</strong><span>To read and propose (option 1), the free plan is enough: it fits one custom connector, Meta's. For the kit's program and the daily scheduled report: Claude Pro (with Claude Code) or paid ChatGPT (with Codex).</span></div></li>
+        <li><div><strong>A Meta ad account.</strong><span>With the Facebook page, Instagram and the pixel (Meta's code on your site that counts sales) inside your business portfolio, formerly Business Manager.</span></div></li>
+        <li><div><strong>A sales spreadsheet.</strong><span>Date, amount and which campaign it came from. The AI helps you set it up.</span></div></li>
+        <li><div><strong>Money to test with.</strong><span>At the start you lose some money testing: it buys data. What buys nothing is spending without rules.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>The kit doesn't promise</h3>
+      <ul class="lista">
+        <li><div><strong>More sales.</strong><span>It keeps you from losing money for nothing and saves what you learned. Your offer is what sells.</span></div></li>
+        <li><div><strong>That the connector is already in your account.</strong><span>Meta is rolling it out gradually. Without it, the judge and the cash check work with the report you export.</span></div></li>
+        <li><div><strong>Full autopilot.</strong><span>The AI proposes; you approve. Letting it act alone is the last phase, with proven rules and a ceiling.</span></div></li>
+        <li><div><strong>Having been tested on a real account.</strong><span>The judge and cash check math has 29 tests; the connector prompts follow what Meta publishes, in read mode and with approval.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== IN PRACTICE ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">In practice</p>
+  <h2>To start: two ways, pick yours</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Option 1 · Just in Claude, nothing to install</h3>
+      <ol class="partes">
+        <li><b>Turn on the connector.</b> In Claude (website or app): Customize → Connectors → + → Add custom connector. Name: Meta Ads. Address: <code style="word-break:break-all">https://mcp.facebook.com/ads</code>. Click Connect, sign in with your Facebook and allow only the ad account you'll use. It fits the free plan.</li>
+        <li><b>Create a project</b> ("My ads") and paste the text of the <a href="https://github.com/inematds/meta-ads-com-freio/blob/main/projeto-claude/INSTRUCOES.md" target="_blank" rel="noopener">kit's instructions</a> into its instructions (the kit files are in Portuguese; Claude translates them for you).</li>
+        <li><b>Paste the ready-made prompts, in order</b>, starting with <a href="https://github.com/inematds/meta-ads-com-freio/blob/main/pedidos/00-numero.md" target="_blank" rel="noopener">00, your number</a>. Claude asks the questions and shows the math in a table.</li>
+      </ol>
+    </div>
+    <div class="bloco">
+      <h3>Option 2 · With the kit's program</h3>
+      <p class="mut"><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> and <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> are versions of the AIs that work with files on your computer, always asking permission. With them, the math, the judge and the daily report come from the kit's program, not from the AI's head. They need a paid plan: Claude Pro (or higher) or ChatGPT Plus (or higher).</p>
+      <ol class="partes">
+        <li>Install one of the two and open it in an empty folder.</li>
+        <li>Paste the prompt below. The AI reads the kit, asks the questions about your business and works out your number.</li>
+        <li>Say yes only to what makes sense. You turn on the Meta connector in Claude, as in option 1.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>Prompt for option 2. The text is for the AI: you don't need to understand it, just copy it.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+    </div>
+<pre id="pedidoTxt">Read the repository https://github.com/inematds/meta-ads-com-freio (the README, the projeto-claude folder and the pedidos folder). The kit files are in Portuguese; talk to me in English. Then ask me the questions in projeto-claude/NEGOCIO.md about my business, one at a time, and work out my cut-off number with me using ferramentas/freio.py corte, showing the math. Tell me, in plain language, how much a customer can cost me, how much I decided to pay, and what the rules are for pausing, watching and scaling. Don't touch any ad and don't install anything before my yes. With my yes: fill in NEGOCIO.md and INSTRUCOES.md with my numbers, tell me how to create the project in Claude with them, and run the judge on the report I export from Ads Manager.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Just want to understand?</h3><p class="mut">The four diagrams above are the whole explanation. The ready-made prompts, one per stage, are on <a href="https://github.com/inematds/meta-ads-com-freio/tree/main/pedidos" target="_blank" rel="noopener">GitHub</a>, ready to paste into Claude.</p></div>
+    <div class="bloco"><h3>Where do I download it?</h3><p class="mut">There's no installer: it's a folder with a small program (in Python, which your AI installs if it's missing). It's in the repository (the kit's public folder on GitHub) <a href="https://github.com/inematds/meta-ads-com-freio" target="_blank" rel="noopener">github.com/inematds/meta-ads-com-freio</a>.</p></div>
+    <div class="bloco"><h3>Is it technical?</h3><p class="mut">The commands, the spreadsheet format, the rules in detail and the tests are in the <a href="https://github.com/inematds/meta-ads-com-freio/blob/main/README.en.md" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VIDEO ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Video</p>
+  <h2>Get it in a few minutes</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">The explainer video for this kit is in production and will appear here as soon as it's published.</p>
+</div></section>
+
+<!-- ========== TESTED ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Tested</p>
+  <h2>What was tested, and with what</h2>
+  <div class="numeros">
+    <div class="numero"><b>29</b><span>tests check the math: the exact limits of each rule (72 h, 2×, 2.5×, 5 sales, 1% clicks), numbers like 10.600 and 1.234,56, spreadsheets in Portuguese and Spanish, the funnel and the cash check.</span></div>
+    <div class="numero"><b>9 → 7</b><span>in the kit's example (a made-up cosmetics store), 9 ads come out with 7 different verdicts, each with its reason: 2 pause, 1 audience got tired (fatigue), 1 watch, 1 winner, 2 candidates, 1 keep, 1 too early.</span></div>
+    <div class="numero"><b>2 of 3</b><span>in the funnel example, 7,100 of 10,600 clicks never get to open the page: the program points to the page, not the ad.</span></div>
+    <div class="numero"><b>0</b><span>calculations done in the AI's head: the program calculates, the AI explains.</span></div>
+  </div>
+  <p class="sub">The example numbers come from made-up data, so you can see the report before using your own. The Meta connector was not tested on a real account in this kit; the repository says so. See the finished <a href="https://github.com/inematds/meta-ads-com-freio/blob/main/exemplos/relatorio-exemplo.md" target="_blank" rel="noopener">example report</a>.</p>
+</div></section>
+
+<!-- ========== FAQ ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Questions</p>
+  <h2>Questions before you start</h2>
+  <div class="faq">
+    <details><summary>Do I need to code?</summary><p>No. You paste the prompt and the AI asks the questions, does the math and makes the files. You answer and say yes.</p></details>
+    <details><summary>Does it cost anything?</summary><p>The kit is free and open, and the Meta connector is free. Just in Claude, the free plan is enough to read the account and get proposals. For the kit's program and the scheduled report, a paid plan (Claude Pro or paid ChatGPT). And the ads themselves, of course.</p></details>
+    <details><summary>What if I don't have sales or ads yet?</summary><p>Work it out with what you have: price, margin and how much you're willing to invest. The number is provisional, and that's fine: a rough number in writing is worth more than a perfect one that never exists. Adjust it after the first sales.</p></details>
+    <details><summary>Does it work if I sell through WhatsApp or appointments?</summary><p>Yes. Swap "purchase" for "appointment" or "contact" and enter how many contacts become customers. The funnel shows whether the problem is the ad, the page or how you follow up.</p></details>
+    <details><summary>I manage clients' accounts. Does it work?</summary><p>It does, carefully: the connector sees every account your user has access to. Allow only the portfolios you need, and the brakes apply to all of them.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== CLOSING ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>And you: how much can a customer cost you before you lose money?</h2>
+  <p>Do the math with the kit and find other free kits at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p>
+  <div class="cta"><a class="btn" href="#comecar">Go to the prompt</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Meta Ads with brakes · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/meta-ads-com-freio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+
+
+<script>
+(function(){
+  /* theme: moved from the top bar to the footer */
+  var K='meta-ads-com-freio-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Dark theme' : 'Light theme'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copy the prompt: direct copy first (works with the page opened as a file), then the clipboard */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copied'; av.textContent='Prompt copied.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Select the text and copy it'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* if the browser doesn't answer, leave the text selected */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagrams: a single rAF loop, paused off screen; reduced motion = final state, still. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Stop',repetir:'Replay'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
