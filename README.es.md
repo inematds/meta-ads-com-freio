@@ -147,6 +147,24 @@ bajo 100%), reporte idéntico en dos rondas, aviso de fin de semana y el diario.
 | 9 | Reporte diario programado + diario de cambios | `pedidos/09-piloto.md` + `freio.py relatorio/diario` | ⚙️ tarea programada → 🧠 tú |
 | 10 | Plan de 30 días: probar, aprender, escalar, no tocar por aburrimiento | `pedidos/10-plano-30-dias.md` | 🧠 tú |
 
+## Otros proyectos gratis de INEMA sobre Meta
+
+Este kit se ocupa del dinero del anuncio una vez que ya existe: cuánto gastar, qué pausar y qué escalar. Los otros cubren el antes y lo que rodea. Un orden que funciona: entender el algoritmo, crear el anuncio, ponerle freno al gasto y mantener el contenido saliendo.
+
+| Proyecto | Qué es | Tipo | Úsalo cuando |
+|---|---|---|---|
+| [hack7meta](https://inematds.github.io/hack7meta/) (en portugués) | Cómo el algoritmo de Instagram y Facebook elige qué mostrar, y cómo planificar y producir contenido para él. | Curso | Quieres alcance sin pagar anuncios. |
+| [viralads](https://inematds.github.io/viralads/es/) | Encontrar anuncios que ya están vendiendo, entender por qué funcionan y recrear el tuyo con IA. | Curso | No sabes qué anunciar ni con qué enfoque. |
+| [curso-videos-ads](https://inematds.github.io/curso-videos-ads/es/) | Tres rutas de video con IA: escena de cine, anuncio al estilo de gente común hablando del producto y sistemas de producción de video. | Curso | Quieres aprender a hacer el video del anuncio. |
+| [anunciostop](https://inematds.github.io/anunciostop/guia/es/) | Cuatro skills para Claude Code: investiga lo que funciona, escribe guiones, revisa el video generado y entrega la pieza armada para Meta. | Kit | Quieres el video del anuncio listo con IA, sin gastar crédito a ciegas. |
+| [meta-ads-com-freio](https://inematds.github.io/meta-ads-com-freio/guia/es/) (este) | Número de corte, todo creado en pausa, juez con regla fija y conciliación con la caja. | Kit | El anuncio está al aire y quieres decidir con reglas, sin gastar de más. |
+| [carrossel-inema](https://inematds.github.io/carrossel-inema/guia/es/) | Skill de Claude Code que hace carruseles y stories para Instagram y Facebook, en el tamaño correcto y revisados antes de publicar. | Kit | Publicas contenido con frecuencia y no quieres abrir un programa de diseño. |
+| [timesmkt](https://github.com/inematds/timesmkt) (en portugués) | Cinco agentes de IA que investigan el mercado, escriben, generan imágenes y videos y preparan la campaña para las redes. | Sistema (código) | Quieres la campaña completa producida por agentes y sabes ejecutar un proyecto Node. |
+| [redessociais](https://inematds.github.io/redessociais/) (en portugués) | Publica y programa en 6 redes y reúne mensajes y comentarios en una sola bandeja de entrada. | Sistema (código) | El contenido ya existe y falta publicar y responder sin abrir cada red. |
+| [muse-wonder](https://inematds.github.io/muse-wonder/guia/es/) | Muse Wonder, el modelo de IA de la propia Meta, comparado con Claude y GPT en gráficos, con cómo usarlo y probarlo. | Guía | Quieres entender la IA que hace Meta, no los anuncios. |
+
+Curso = rutas para aprender. Kit = archivos listos para usar con Claude o Codex. Sistema = código para ejecutar en tu computadora o servidor. Guía = una página para leer. Todos gratis y abiertos.
+
 ## Licencia
 
 MIT. Kit gratuito de [INEMA.CLUB](https://inema.club).
